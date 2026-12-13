@@ -1,0 +1,39 @@
+# Machine Learning Competitions
+
+Notebooks from machine learning competitions I took part in while studying ML. Each folder has the full notebook, from data exploration to the submission file, with the results it recorded.
+
+| Competition | Platform | Problem | Recorded result |
+|---|---|---|---|
+| [Loan Prediction](loan-prediction-analytics-vidhya/) | Analytics Vidhya | Binary classification: will a home loan be approved? | 0.798 accuracy in 5-fold CV · 0.854 on a 20% hold-out |
+
+## Loan Prediction (Analytics Vidhya)
+
+**Problem.** Predict `Loan_Status` (approved or not) from applicant data: income, loan amount and term, credit history, property area, marital status and education. 614 labeled rows; the test set has 367.
+
+**Approach**
+
+1. **Exploration.** Approval rates by category, boxplots and correlations. Credit history is by far the strongest signal (79% approval vs 9%); property area comes next. Engineered features (total income, log income, EMI, balance income, loan-to-income ratio) showed no extra signal, so they were left out.
+2. **Leak-free preprocessing.** Stratified 80/20 split first; imputation and encoding live inside a scikit-learn `ColumnTransformer` pipeline fitted only on training folds. Missing credit history is kept as its own category, because that group's approval rate (70%) matches neither existing value.
+3. **Model comparison.** Logistic Regression, Random Forest and XGBoost with stratified 5-fold cross-validation.
+4. **Tuning and overfitting check.** `RandomizedSearchCV` for Random Forest and XGBoost. The first tuned Random Forest scored 0.876 on train vs 0.794 in CV, so the search space was narrowed (shallower trees, larger leaves) until train and CV matched (0.798 / 0.798).
+5. **A finding worth checking.** The tuned Random Forest and XGBoost reached exactly the same score. Comparing out-of-fold predictions showed both models made identical predictions on all 491 training rows (probability correlation 0.98): with these features, both collapse to essentially the credit history rule.
+6. **Decision threshold.** Precision/recall analysis on the hold-out set. Raising the threshold from 0.5 to 0.65 lifts recall of rejected loans from 0.55 to 0.63 with the same 0.85 accuracy, which suits a lender that wants to catch more bad loans.
+7. **Submission.** Final predictions on `test.csv` with the 0.65 threshold.
+
+**Results recorded in the notebook**
+
+| Metric | Value |
+|---|---|
+| Random Forest, 5-fold CV accuracy (tuned) | 0.798 |
+| Random Forest, hold-out accuracy (123 rows) | 0.854 |
+| Rejected-loan recall on hold-out, threshold 0.5 → 0.65 | 0.55 → 0.63 |
+
+The public leaderboard score is not saved in the notebook, so it is not listed here.
+
+**Stack:** Python, pandas, scikit-learn, XGBoost, matplotlib, seaborn (Google Colab).
+
+**Run it:** download `train.csv` and `test.csv` from the Analytics Vidhya Loan Prediction practice problem, put them next to the notebook and run all cells. The data is not included in this repository.
+
+---
+
+**Lincoln Okoti Neves** · [LinkedIn](https://www.linkedin.com/in/lincoln-okoti) · [GitHub](https://github.com/Chikwa-git)
