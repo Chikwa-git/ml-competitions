@@ -5,6 +5,7 @@ Notebooks from machine learning competitions I took part in while studying ML. E
 | Competition | Platform | Problem | Recorded result |
 |---|---|---|---|
 | [Loan Prediction](loan-prediction-analytics-vidhya/) | Analytics Vidhya | Binary classification: will a home loan be approved? | 0.798 accuracy in 5-fold CV · 0.854 on a 20% hold-out |
+| [Spaceship Titanic](spaceship-titanic/) | Kaggle | Binary classification: was a passenger transported? | 0.815 accuracy in 5-fold CV |
 
 ## Loan Prediction (Analytics Vidhya)
 
@@ -33,6 +34,32 @@ The public leaderboard score is not saved in the notebook, so it is not listed h
 **Stack:** Python, pandas, scikit-learn, XGBoost, matplotlib, seaborn (Google Colab).
 
 **Run it:** download `train.csv` and `test.csv` from the Analytics Vidhya Loan Prediction practice problem, put them next to the notebook and run all cells. The data is not included in this repository.
+
+## Spaceship Titanic (Kaggle)
+
+**Problem.** Predict `Transported` (true or false) from passenger data: home planet, cryosleep, cabin, destination, age, VIP status and spending on board.
+
+**Approach**
+
+1. **Feature engineering.** `PassengerId` and `Cabin` are split into parts (passenger number in the group; cabin deck, number, side and region), spending is aggregated into totals and a ratio, and `Name` is dropped.
+2. **Preprocessing.** Ordinal and one-hot encoding in a scikit-learn `ColumnTransformer` inside the model pipeline; missing categories in the one-hot columns get their own value.
+3. **Model.** XGBoost with stratified 5-fold cross-validation.
+4. **Tuning.** `RandomizedSearchCV` with 50 iterations.
+5. **Model inspection.** SHAP plots and calibration curves, including an isotonic calibration comparison.
+6. **Submission.** Predictions on `test.csv` from the best model found by the search.
+
+**Results recorded in the notebook**
+
+| Metric | Value |
+|---|---|
+| XGBoost, 5-fold CV accuracy before the search | 0.8125 |
+| XGBoost, best 5-fold CV accuracy with `RandomizedSearchCV` (50 iterations) | 0.8153 |
+
+The public leaderboard score is not saved in the notebook, so it is not listed here.
+
+**Stack:** Python, pandas, scikit-learn, XGBoost, SciPy, SHAP, matplotlib.
+
+**Run it:** download `train.csv` and `test.csv` from the Spaceship Titanic competition page on Kaggle, put them in a `spaceship-titanic/` subfolder next to the notebook and run all cells. The data is not included in this repository.
 
 ---
 
