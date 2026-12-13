@@ -39,6 +39,11 @@ The public leaderboard score is not saved in the notebook, so it is not listed h
 
 **Problem.** Predict `Transported` (true or false) from passenger data: home planet, cryosleep, cabin, destination, age, VIP status and spending on board.
 
+**Notebooks**
+
+- [`feature_engineering.ipynb`](spaceship-titanic/feature_engineering.ipynb): the exploration stage (missing values, cabin and group analysis, mutual information scores) that led to the final notebook.
+- [`spaceship-titanic.ipynb`](spaceship-titanic/spaceship-titanic.ipynb): the final notebook. The approach and results below refer to it.
+
 **Approach**
 
 1. **Feature engineering.** `PassengerId` and `Cabin` are split into parts (passenger number in the group; cabin deck, number, side and region), spending is aggregated into totals and a ratio, and `Name` is dropped.
@@ -59,7 +64,7 @@ The public leaderboard score is not saved in the notebook, so it is not listed h
 
 **Stack:** Python, pandas, scikit-learn, XGBoost, SciPy, SHAP, matplotlib.
 
-**Run it:** download `train.csv` and `test.csv` from the Spaceship Titanic competition page on Kaggle, put them in a `spaceship-titanic/` subfolder next to the notebook and run all cells. The data is not included in this repository.
+**Run it:** download `train.csv` and `test.csv` from the Spaceship Titanic competition page on Kaggle, put them in a `spaceship-titanic/` subfolder next to the notebooks and run all cells. The data is not included in this repository.
 
 ---
 
